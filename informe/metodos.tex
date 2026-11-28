@@ -11,10 +11,23 @@ coordenadas (X,Y,Z) y rotar la muestra sobre el eje Z.
 Antes de hacer incidir el haz de electrones es necesario remover la monocapa formada.
 Para esto se realiza una limpieza de la muestra que consiste de un proceso de sputtering de argón
 y un proceso de recocido. Estos se realizan por medio de un cañón de argón y un
-sistema de calefacción por deposición de electrones respectivamente. 
+sistema de calefacción por deposición de electrones respectivamente. El sistema de vacío - cañón
+de argón está esquematizado en la Fig.~\ref{fig:sistema_vacio}
+
+\begin{figure}[htb]
+\centering
+\includegraphics[width=0.82\linewidth]{figuras/SistemaDeVacio.png}
+\caption{Esquema del sistema de vacío - cañón de argón}
+\label{fig:esquema_difracción_electrones}
+\end{figure}
 
 Para realizar la difracción de electrones se utilizó el sistema esquematizado en la
-Fig.~\ref{fig:esquema_difracción_electrones}. <<<<<<<<<<<EXPLICAR>>>>>>>>>>>
+Fig.~\ref{fig:esquema_difracción_electrones}. Donde los electrones salen del cañón
+de electrones, atraviesan un sistema de lentes electrostáticos que ayudan a la direccionalidad
+del haz, e inciden en la muestra. Al rebotar en ella, 
+los que atraviesan la barrera de potencial (Configurada en este caso cerca de la energía del 
+pico elástico) inciden en la pantalla fluorescente iluminando los píxeles que luego
+son fotografiados con una cámara fotográfica.
 
 \begin{figure}[htb]
 \centering
@@ -24,7 +37,17 @@ Fig.~\ref{fig:esquema_difracción_electrones}. <<<<<<<<<<<EXPLICAR>>>>>>>>>>>
 \end{figure}
 
 Por otro lado para la espectroscopía se utilizó una adaptación del sistema anterior, esquematizado
-en la Fig.~\ref{fig:esquema_difracción_electrones}.
+en la Fig.~\ref{fig:esquema_espectroscopía}. Donde el Lock-In compara la señal sinoidal
+ $\hat{u} \sen (wt)$ con la 
+corriente total que recibe la pantalla $I(V_{supresor})$ (depende del voltaje supresor). Como el
+ $V_{supresor}$ es una funcion sinoidal agregado a una constante dada por la fuente variable 
+ $V_{supresor} = V_{fuente} + \hat{u}\sen (wt)$ se puede descomponer la corriente en una serie de taylor 
+$I(V_{supresor}) = I(V_{fuente}) + I'(V_{fuente})\hat{u}sen(wt) + I''(V_{fuente})\hat{u}\sen ^2(wt)+...$.
+
+Con lo cual la comparación del Lock-In sólo exaltará el coeficiente $I'(V_{fuente})\hat{u}$ que es 
+proporcional a la densidad de electrones que inciden en la pantalla con energía $V_{fuente}$, 
+por lo que la escpectroscopía se va a realizar tomando densidad para un barrido de $V_{fuente}$.
+
 \begin{figure}[htb]
 \centering
 \includegraphics[width=0.82\linewidth]{figuras/CircuitoEspectroscopia.jpeg}
