@@ -1,20 +1,36 @@
 \section{Arreglo Experimental}
-La muestra de arseniuro de galio (110) se encuentra contenida dentro
+Para asegurarse de que la muestra de arseniuro de galio (110) no tenga impurezas en la
+superficie, está contenida dentro
 de una cámara de ultra alto vacío para que el tiempo de formación de monocapa
-de contaminantes sea larga, y se pueda hacer difracción de electrones sobre la 
-muestra limpia. 
+de contaminantes sea larga. 
 
 Para poder elegir la posición de la muestra, la misma esta sujeta por un
 manipulador que consta de tornillos milimétricos que nos permiten desplazarnos en las
 coordenadas (X,Y,Z) y rotar la muestra sobre el eje Z. 
 
-Antes de hacer incidir el haz de electrones es necesario remover la monocapa formada.
-Para esto se realiza una limpieza de la muestra que consiste de un proceso de sputtering de argón
-y un proceso de recocido. Estos se realizan por medio de un cañón de argón y un
-sistema de calefacción por deposición de electrones respectivamente. 
+Antes de hacer incidir el haz de electrones es necesario limpiar la muestra para 
+remover la monocapa de contaminantes formada. 
+Para esto se realiza una limpieza de la muestra que consta de un proceso de sputtering de argón
+y un proceso de recocido. Los mismos se realizan con un cañón de argón y un
+sistema de calefacción por deposición de electrones respectivamente. El sistema de vacío - cañón
+de argón está esquematizado en la Fig.~\ref{fig:sistema_vacio}
+
+\begin{figure}[htb]
+\centering
+\includegraphics[width=0.82\linewidth]{figuras/SistemaDeVacio.png}
+\caption{Esquema del sistema de vacío - cañón de argón}
+\label{fig:esquema_difracción_electrones}
+\end{figure}
 
 Para realizar la difracción de electrones se utilizó el sistema esquematizado en la
-Fig.~\ref{fig:esquema_difracción_electrones}. <<<<<<<<<<<EXPLICAR>>>>>>>>>>>
+Fig.~\ref{fig:esquema_difracción_electrones}. Donde los electrones salen del cañón
+de electrones, atraviesan un sistema de lentes electrostáticos que aportan a la direccionalidad
+del haz, e inciden en la muestra. Al rebotar en ella, 
+los que atraviesan la barrera de potencial dada por el voltaje supresor (Configurada
+en este caso cerca de la energía del 
+pico elástico) inciden en la pantalla fluorescente iluminando un pixel en la posición en la que cae.
+Luego una cámara fotográfica registra el patrón de difracción formado en la pantalla para 
+cada energía.
 
 \begin{figure}[htb]
 \centering
@@ -23,8 +39,24 @@ Fig.~\ref{fig:esquema_difracción_electrones}. <<<<<<<<<<<EXPLICAR>>>>>>>>>>>
 \label{fig:esquema_difracción_electrones}
 \end{figure}
 
-Por otro lado para la espectroscopía se utilizó una adaptación del sistema anterior, esquematizado
-en la Fig.~\ref{fig:esquema_difracción_electrones}.
+Por otro lado para la espectroscopía se utilizó una adaptación del sistema anterior. 
+Se lo esquematiza
+en la Fig.~\ref{fig:esquema_espectroscopía}.
+El Lock-In compara la señal senoidal
+ $\hat{u} \sen (wt)$ con la 
+corriente total que recibe la pantalla $I(V_{supresor})$ (depende del voltaje supresor la cantidad
+de electrones que inciden en la muestra). Se puede descomponer la corriente en una serie de taylor.
+Como el
+ $V_{supresor}$ es una funcion senoidal añadida a una constante dada por la fuente variable 
+ $V_{supresor} = V_{fuente} + \hat{u}\sen (wt)$.
+$I(V_{supresor}) = I(V_{fuente}) + I'(V_{fuente})\hat{u}sen(wt) + I''(V_{fuente})\hat{u}\sen ^2(wt)+...$.
+
+Con lo cual la comparación del Lock-In extraerá el coeficiente $I'(V_{fuente})\hat{u}$ que es 
+proporcional a la densidad de electrones que inciden en la pantalla con energía $V_{fuente}$. 
+Entonces la espectroscopía se realiza extrayendo la densidad de electrones para un
+barrido de $V_{fuente}$. Por convención se derivará esta dependencia y se va a mostrar 
+$\frac{dN}{d\epsilon} (\epsilon)$.
+
 \begin{figure}[htb]
 \centering
 \includegraphics[width=0.82\linewidth]{figuras/CircuitoEspectroscopia.jpeg}
