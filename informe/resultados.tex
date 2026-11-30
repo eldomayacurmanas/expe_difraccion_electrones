@@ -37,9 +37,43 @@ Para el ajuste de los parámetros de red
 
 \dots
 
-\colorbox{red}{EXPLICAR METODO DE AJUSTE} %<<<<<<<<<<<explicar>>>>>>>>>>>>>
+Luego, con las segundas mediciones realizadas, se realizó un script de python para estandarizar la obtención de los parámetros 
+$d_a$ y $d_b$. Por la difracción dinámica, no es posible realizar un seguimiento individual de los máximos, por lo que se
+aprovechó el patrón de red rectangular para realizar un ajuste global. Para eliminar ruido de fondo, además, se utilizó una 
+máscara que tapa el cañón de electrones, junto con los píxeles de la imagen que no corresponden a la pantalla fluorescente.
 
-\dots
+Para el ajuste global, se realiza una autocorrelación espacial bidimensional. Se desplaza una copia de la imagen sobre la 
+original un vector $\vec{d}$, y se calcula la suma del producto de las intensidades de los píxeles solapados, normalizada por 
+la cantidad de píxeles válidos, denotada $C(\vec{d})$. Cuando el desplazamiento coincide con un vector de la red recíproca, 
+se solapan entre sí muchos máximos, produciendo un pico bien definido en la dirección desplazada. Como se trata de una 
+correlación entre todos los máximos, no afecta significativamente la difracción dinámica. En la Fig. \ref{fig:MapaDeCorrelación} se muestra un 
+mapa de correlación, que utiliza un mapa de color para graficar $C(\vec{d})$, en función del vector desplazado. 
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=0.82\linewidth]{figuras/Autocorrelacion_95eV.pdf}
+    \caption{Mapa de autocorrelación utilizado para encontrar los parámetros $d_a$, $d_b$ y la orientación de la red 
+    para una energía de \qty{95.5}{eV}. Los máximos de intensidad corresponden con el vector desplazamiento donde se 
+    encuentra máxima correlación entre la imagen original y la desplazada.}
+    \label{fig:MapaDeCorrelación}
+\end{figure}
+
+Una vez encontrados los máximos del mapa de correlación, se seleccionan aquellos que forman una red con orientación y parámetros 
+$d_a$ y $d_b$ esperados. Con estos valores, se genera una grilla bidimensional, y se ajusta el centro tal que se maximize la 
+intensidad de la imagen original en los nodos de la misma. Luego, se realizan centroides 
+
+
+
+A partir de las posiciones subpíxel de estos picos de autocorrelación se indexa y ajusta la base bidimensional de la red 
+bajo restricciones físicas compatibles con la geometría de GaAs(110) y el escalamiento esperado en $1/\sqrt{\varepsilon}$. 
+Dado que la autocorrelación es invariante frente a traslaciones, esta etapa determina los vectores primitivos pero no la 
+posición absoluta de la grilla sobre la pantalla. Por ello, en una segunda etapa se retorna a la imagen preprocesada a 
+resolución completa: se busca primero el origen de la red que maximiza la intensidad media en los nodos predichos y luego se 
+miden los centroides locales alrededor de cada nodo para realizar un ajuste lineal conjunto de la base y el origen, 
+obteniendo así las distancias entre máximos y sus incertidumbres asociadas.
+
+
+
 
 \dots
 
