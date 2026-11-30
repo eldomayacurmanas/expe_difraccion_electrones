@@ -1,14 +1,14 @@
 \section{Arreglo Experimental}
 
 La muestra de GaAs (110) consta de una lámina delgada de dimensiones del orden de \qty{5}{mm}, que 
-se encuentra en una cámara de ultra alto vacío (UHV) que el camino libre medio permita a los electrones 
-llegar a la muestra, y para retrasar la formación de monocapa.
+se encuentra en una cámara de ultra alto vacío (UHV) para que el camino libre medio del electrón les permita 
+llegar a la muestra, y para realentizar la formación de monocapa de contaminantes.
 
-El sistema de vacío, que consta de una bomba iónica, una bomba difusora, y una trampa de nitrógeno líquido,
-alcanza presiones de hasta \qty{e-9}{Torr} \textcolor{red}{Estaría bueno decir cuando es el camino libre medio 
+El sistema de vacío consta de una bomba iónica, una bomba difusora, y una trampa de nitrógeno líquido. Esto le permite a la cámara
+alcanzar presiones de hasta \qty{e-9}{Torr} \textcolor{red}{Estaría bueno decir cuando es el camino libre medio 
 y el tiempo de formación de monocapa}
 
-Para poder elegir la posición de la muestra, la misma esta sujeta por un
+Para poder controlar la posición de la muestra, está sujeta por un
 manipulador que consta de tornillos micrométricos que permiten desplazarla en las
 coordenadas (X,Y,Z) y rotarla sobre el eje Z. 
 
@@ -19,8 +19,8 @@ remover la monocapa de contaminantes formada. La limpieza consta de dos partes p
 primero se realiza un \textit{sputtering} de argón, que consiste en bombardear la muestra 
 con iones de Ar durante 40 min. Este bombardeo elimina las impurezas destruyendo la superficie, 
 haciendo que se pierda la estructura cristalina de la misma. Por esto se realiza luego un recocido, 
-que consta en calentar la muestra a unos \qty{410}{\degreeCelsius} durante 2 min, permitiendo así 
-la reconstrucción de la superficie cristalina. El calentamiento se realiza por bombardeo electrónico.
+elevando la temperatura de la muestra a unos \qty{410}{\degreeCelsius} durante 2 min, permitiendo así 
+la reconstrucción de la superficie cristalina. Este calentamiento se realiza por bombardeo electrónico.
 
 El sistema de vacío - cañón de argón está esquematizado en la Fig.~\ref{fig:sistema_vacio}
 \textcolor{red}{Agregar esquema de recocido}
@@ -35,45 +35,48 @@ El sistema de vacío - cañón de argón está esquematizado en la Fig.~\ref{fig
 \subsection{Arreglo para la difracción de electrones}
 
 Para realizar la difracción de electrones se utilizó el sistema esquematizado en la
-Fig.~\ref{fig:esquema_difracción_electrones}. Donde los electrones salen del cañón
-de electrones, atraviesan un sistema de lentes electrostáticos que aportan a la direccionalidad
-del haz, e inciden en la muestra. Al rebotar en ella, 
-los que atraviesan la barrera de potencial dada por el voltaje supresor (Configurada
-en este caso cerca de la energía del 
-pico elástico) inciden en la pantalla fluorescente iluminando un pixel en la posición en la que cae.
-Luego una cámara fotográfica registra el patrón de difracción formado en la pantalla para 
-cada energía.
+Fig.~\ref{fig:esquema_difracción_electrones}. Donde el haz de electrones sale del cañón
+de electrones, atraviesa un sistema de lentes electrostáticos que aportan a la direccionalidad
+del haz, e inciden en la muestra. Se reflejan en ella generando máximos de intensidad en los ángulos
+que satisfacen la ec.~ref{eq:difracción} formando así el patrón de difracción sobre una pantalla esférica fluorescente.
+Como estos ángulos varían como el arcoseno de n, las distancias entre los puntos proyectadas en una sección transversal
+son las mismas en cada dirección. Por lo tanto observando desde la sección transversal se forma una red de puntos,
+conjugada a la red cristalina, que es registrada 
+por una cámara fotográfica.
+
+El voltaje supresor forma una barrera de potencial por debajo del pico elástico para garantizarse que estos sean los únicos 
+electrones que inciden en la pantalla y que no se están observando electrones asociados a otros fenómenos.
 
 \begin{figure}[htb]
 \centering
 \includegraphics[width=0.82\linewidth]{figuras/CircuitoDifraccion.jpeg}
-\caption{Esquema del circuito para de difracción de elecrones}
+\caption{Esquema del circuito para difracción de electrones}
 \label{fig:esquema_difracción_electrones}
 \end{figure}
 
 \subsection{Arreglo para mediciones de espectroscopía}
 
-Por otro lado para la espectroscopía se utilizó una adaptación del sistema anterior. 
+Por otro lado para la espectroscopía se utilizó una adaptación del sistema anterior. Donde el voltaje supresor pasa a tener un rol clave. 
 Se lo esquematiza
 en la Fig.~\ref{fig:esquema_espectroscopía}.
 El Lock-In compara la señal senoidal
  $\hat{u} \sen (wt)$ con la 
-corriente total que recibe la pantalla $I(V_{supresor})$ (depende del voltaje supresor la cantidad
-de electrones que inciden en la muestra). Se puede descomponer la corriente en una serie de taylor.
-Como el
- $V_{supresor}$ es una funcion senoidal añadida a una constante dada por la fuente variable 
+corriente total que recibe la pantalla $I(V_{supresor})$ (La cantidad de electrones que inciden en la pantalla 
+depende del voltaje supresor). Se puede descomponer la corriente en una serie de taylor y
+como el
+ $V_{supresor}$ es una funcion senoidal añadida a una constante dada por una fuente variable 
  $V_{supresor} = V_{fuente} + \hat{u}\sen (wt)$.
 $I(V_{supresor}) = I(V_{fuente}) + I'(V_{fuente})\hat{u}sen(wt) + I''(V_{fuente})\hat{u}\sen ^2(wt)+...$.
 
-Con lo cual la comparación del Lock-In extraerá el coeficiente $I'(V_{fuente})\hat{u}$ que es 
-proporcional a la densidad de electrones que inciden en la pantalla con energía $V_{fuente}$. 
+Con lo cual la comparación del Lock-In extraerá el coeficiente $I'(V_{fuente})\hat{u}$
+proporcional a $N(V)$ la densidad de electrones que inciden en la pantalla con energía $V_{fuente}$. 
 Entonces la espectroscopía se realiza extrayendo la densidad de electrones para un
-barrido de $V_{fuente}$. Por convención se derivará esta dependencia y se va a mostrar 
+barrido de $V_{fuente}$. Por convención se derivará esta dependencia y se mostrará 
 $\frac{dN}{d\epsilon} (\epsilon)$.
 
 \begin{figure}[htb]
 \centering
 \includegraphics[width=0.82\linewidth]{figuras/CircuitoEspectroscopia.jpeg}
-\caption{Esquema del circuito para de difracción de elecrones}
+\caption{Esquema del circuito para espectroscopía}
 \label{fig:esquema_espectroscopía}
 \end{figure}
