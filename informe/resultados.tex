@@ -33,7 +33,20 @@ en la Fig.~\ref{fig:ejemplo_difracción}.
 \label{fig:ejemplo_difracción}
 \end{figure}
 
-Para el ajuste de los parámetros de red 
+Lo que se observa con el análisis de las imagenes es que no todos los puntos se iluminan por lo que 
+la forma de red está incompleta. Además la intensidad de los puntos iluminados varía de forma no
+homogénea. Al variar la energía hay puntos evanescentes cuya intensidad se anula, y hay puntos 
+incipientes cuya intensidad deja de ser nula. \textcolor{red}{Esto puede deberse a una interferencia entre el patrón de difracción
+formado en la primera capa de la superficie y otro formado en la segunda.} \textcolor{red}{Esto se denomina difracción dinámica}
+
+\textcolor{red}{Por qué el metodo de ajuste no va en métodos?}
+
+Para el ajuste de los parámetros de la red recíproca en la imagen se realizaron dos métodos, uno \textcolor{red}{manual} y otro
+\textcolor{red}{computacional}. En primer lugar 
+se encontraron \textcolor{red}{manualmente} las coordenadas (en pixeles) de los puntos iluminados que aparecen para cada imagen, 
+y se realizó con esto un valor medio de $d_a$ y $d_b$. Donde para el valor de $d_a$ en los intervalos donde hay puntos de la grilla
+que no aparecen se tomó la distancia mayor y se dividió por la cantidad de segmentos que tendrían que haber según la forma de 
+la grilla. 
 
 \dots
 
@@ -43,14 +56,16 @@ Para el ajuste de los parámetros de red
 
 \dots
 
-Haciendo el ajuste para imagenes de cada energía se obtuvo la dependencia de los parámetros 
+Por lo tanto con estos métodos se obtuvo la dependencia de los parámetros 
 de red $d_a$ y $d_b$
 en función de la energía. linealizando la eq.~\ref{eq:difraccion2} queda
 \begin{equation}
     d_a = \frac{h R}{a\sqrt{2m}}\frac{1}{\sqrt{\varepsilon}},
 \end{equation}
-se muestra el ajuste lineal 
-para cada parámetro de red en las figuras~\ref{fig:ajustes_ayb2} (a) y (b)
+y el ajuste lineal 
+para cada parámetro de red resulta como se ve en las fig.~\ref{fig:ajustes_ayb21} (a) y (b)
+para el primer método de obtención de los parámetros, y en las fig.~\ref{fig:ajustes_ayb2} (a) y (b) para el segundo.
+
 \begin{figure}[htb]
     \centering
     % Contenedor opcional (minipage) para forzar exactamente el 0.82 del ancho total
@@ -74,7 +89,34 @@ para cada parámetro de red en las figuras~\ref{fig:ajustes_ayb2} (a) y (b)
 
     \end{minipage}
     
-    \caption{Ajustes obtenidos de los parámetros a y b.}
+    \caption{Ajustes obtenidos de los parámetros a y b, con $d_a$ y $d_b$ obtenidos de forma manual.}
+    \label{fig:ajustes_ayb2}
+\end{figure}
+
+\begin{figure}[htb]
+    \centering
+    % Contenedor opcional (minipage) para forzar exactamente el 0.82 del ancho total
+    \begin{minipage}{0.82\linewidth}
+        \centering
+        % --- Subfigura A ---
+        \begin{subfigure}[b]{0.48\linewidth}
+            \centering
+            \includegraphics[width=\linewidth]{figuras/logos.png}
+            \caption{}
+            \label{fig:ajustes_a2}
+        \end{subfigure}
+        \hfill % Empuja la segunda imagen hacia la derecha
+        % --- Subfigura B ---
+        \begin{subfigure}[b]{0.48\linewidth}
+            \centering
+            \includegraphics[width=\linewidth]{figuras/logos.png}
+            \caption{}
+            \label{fig:ajustes_b2}
+        \end{subfigure}
+
+    \end{minipage}
+    
+    \caption{Ajustes obtenidos de los parámetros a y b, con $d_a$ y $d_b$ obtenidos de forma computacional.}
     \label{fig:ajustes_ayb2}
 \end{figure}
  
