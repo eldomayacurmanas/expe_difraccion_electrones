@@ -35,23 +35,31 @@ El sistema de vacío - cañón de argón está esquematizado en la Fig.~\ref{fig
 \subsection{Arreglo para la difracción de electrones}
 
 Para realizar la difracción de electrones se utilizó el sistema esquematizado en la
-Fig.~\ref{fig:esquema_difracción_electrones}. Donde el haz de electrones sale del cañón
-de electrones, atraviesa un sistema de lentes electrostáticos que aportan a la direccionalidad
-del haz, e inciden en la muestra. Se reflejan en ella generando máximos de intensidad en los ángulos
-que satisfacen la ec.~ref{eq:difracción} formando así el patrón de difracción sobre una pantalla esférica fluorescente.
-Como estos ángulos varían como el arcoseno de n, las distancias entre los puntos proyectadas en una sección transversal
-son las mismas en cada dirección. Por lo tanto observando desde la sección transversal se forma una red de puntos,
-recíproca a la red cristalina, que es registrada por una cámara fotográfica.
-
-El voltaje supresor forma una barrera de potencial por debajo del pico elástico para garantizarse que estos sean los únicos 
-electrones que inciden en la pantalla y que no se están observando electrones asociados a otros fenómenos.
-
+Fig.~\ref{fig:esquema_difracción_electrones}.
 \begin{figure}[htb]
 \centering
 \includegraphics[width=0.82\linewidth]{figuras/CircuitoDifraccion.jpeg}
 \caption{Esquema del circuito para difracción de electrones}
 \label{fig:esquema_difracción_electrones}
 \end{figure}
+ Donde el haz de electrones sale del cañón
+de electrones, atraviesa un sistema de lentes electrostáticos que aportan a la direccionalidad
+del haz, e inciden en la muestra. Se reflejan en ella generando máximos de intensidad en los ángulos
+que satisfacen la ec.~ref{eq:difracción} formando así el patrón de difracción sobre una pantalla esférica fluorescente.
+Como estos ángulos varían como el arcoseno de n, las distancias entre los puntos proyectadas en una sección transversal, $d_a$ y $d_b$
+se mantienen en cada dirección. Por lo tanto observando desde la sección transversal se forma una red de puntos,
+recíproca a la red cristalina, que es registrada por una cámara fotográfica. Analizando geométricamente 
+esta interacción (ver fig. )
+podemos ver que $\sen(\theta_{max}) = \frac{d_a}{R}$ y entonces la ec.~\ref{eq:difracción} deriva en que las distancias en la red recíproca satisfacen
+\begin{equation}
+    \label{eq:difraccion2}
+    a= \frac{hR}{d\sqrt{2m\varepsilon}}.
+\end{equation} 
+(análogo para b) Con lo cual conociendo
+los parámetros de la red recíproca se puede estimar el valor de los parámetros de red del arseniuro de galio (110).
+El voltaje supresor forma una barrera de potencial por debajo del pico elástico para garantizarse que estos sean los únicos 
+electrones que inciden en la pantalla y que no se están observando electrones asociados a otros fenómenos.
+
 
 \subsection{Arreglo para mediciones de espectroscopía}
 
