@@ -48,46 +48,8 @@ y se realizó con esto un valor medio de $d_a$ y $d_b$. Donde para el valor de $
 que no aparecen se tomó la distancia mayor y se dividió por la cantidad de segmentos que tendrían que haber según la forma de 
 la grilla. 
 
-\dots
-
-Luego, con las segundas mediciones realizadas, se realizó un script de python para estandarizar la obtención de los parámetros 
-$d_a$ y $d_b$. Por la difracción dinámica, no es posible realizar un seguimiento individual de los máximos, por lo que se
-aprovechó el patrón de red rectangular para realizar un ajuste global. Para eliminar ruido de fondo, además, se utilizó una 
-máscara que tapa el cañón de electrones, junto con los píxeles de la imagen que no corresponden a la pantalla fluorescente.
-
-Para el ajuste global, se realiza una autocorrelación espacial bidimensional. Se desplaza una copia de la imagen sobre la 
-original un vector $\vec{d}$, y se calcula la suma del producto de las intensidades de los píxeles solapados, normalizada por 
-la cantidad de píxeles válidos, denotada $C(\vec{d})$. Cuando el desplazamiento coincide con un vector de la red recíproca, 
-se solapan entre sí muchos máximos, produciendo un pico bien definido en la dirección desplazada. Como se trata de una 
-correlación entre todos los máximos, no afecta significativamente la difracción dinámica. En la Fig. \ref{fig:MapaDeCorrelación} se muestra un 
-mapa de correlación, que utiliza un mapa de color para graficar $C(\vec{d})$, en función del vector desplazado. 
-
-\begin{figure}[htb]
-    \centering
-    \includegraphics[width=0.82\linewidth]{figuras/Autocorrelación_85eV.pdf}
-    \caption{Mapa de autocorrelación utilizado para encontrar los parámetros $d_a$, $d_b$ y la orientación de la red 
-    para una energía de \qty{95.5}{eV}. Los máximos de intensidad corresponden con el vector desplazamiento donde se 
-    encuentra máxima correlación entre la imagen original y la desplazada.}
-    \label{fig:MapaDeCorrelación}
-\end{figure}
-
-Una vez encontrados los máximos del mapa de correlación, se seleccionan aquellos que forman una red con orientación y parámetros 
-$d_a$ y $d_b$ esperados, que llamamos \textit{inliers}. Con estos valores, se genera una grilla bidimensional, y se ajusta el centro tal que se maximize la 
-intensidad en los nodos utilizando la imagen original. Luego, sobre cada nodo, se busca el máximo local de intensidad para realizar
-otro ajuste permitiendo la variación del centro, del ángulo y de los parámetros $d_a$ y $d_b$. De este último ajuste se obtienen las
-incertidumbres asociadas a estos parámetros, que son reportadas en los gráficos. En la Fig. \ref{fig:MaximosEncontrados} se muestran 
-los máximos encontrados finales, junto con los parámetros $d_a$ y $d_b$ ajustados. 
-
-\begin{figure}[htb]
-    \centering
-    \includegraphics[width=0.82\linewidth]{figuras/Maximos_85eV.pdf}
-    \caption{Máximos encontrados en la imagen tomada para $\varepsilon=$ \qty{85.5}{eV}, y parámetros $d_a$ y $d_b$ obtenidos del 
-    ajuste final. Se entuentra graficada también la máscara aplicada sobre las imágenes, para eliminar ruido producido por reflejos 
-    sobre el cañón de electrones.}
-    \label{fig:MaximosEncontrados}
-\end{figure}
-
-Se realizó este método para todas las energías medidas, y se verificó uno a uno si se encontraban los máximos adecuadamente.
+Luego, con las segunda tanda de mediciones realizadas, se realizó un script de python para estandarizar la obtención de los parámetros 
+$d_a$ y $d_b$, descrita en el \ref{apendiceA}.
 
 Por lo tanto con estos métodos se obtuvo la dependencia de los parámetros 
 de red $d_a$ y $d_b$
@@ -96,61 +58,35 @@ en función de la energía. linealizando la Eq.~\ref{eq:difraccion2} queda
     d_a = \frac{h R}{a\sqrt{2m}}\frac{1}{\sqrt{\varepsilon}},
 \end{equation}
 y el ajuste lineal 
-para cada parámetro de red resulta como se ve en las Fig.~\ref{fig:ajustes_ayb21} (a) y (b)
-para el primer método de obtención de los parámetros, y en las Fig.~\ref{fig:ajustes_ayb2} (a) y (b) para el segundo.
+para cada parámetro de red resulta como se ve en las Fig.~\ref{fig:ajustes_a1} y \ref{fig:ajustes_b1}
+para el primer método de obtención de los parámetros, y en las Fig.~\ref{fig:ajustes_a2} y \ref{fig:ajustes_b2} para el segundo.
 
 \begin{figure}[htb]
     \centering
-    % Contenedor opcional (minipage) para forzar exactamente el 0.82 del ancho total
-    \begin{minipage}{0.82\linewidth}
-        \centering
-        % --- Subfigura A ---
-        \begin{subfigure}[b]{0.48\linewidth}
-            \centering
-            \includegraphics[width=\linewidth]{figuras/Ajuste1_a_v2.pdf}
-            \caption{}
-            \label{fig:ajustes_a1}
-        \end{subfigure}
-        \hfill % Empuja la segunda imagen hacia la derecha
-        % --- Subfigura B ---
-        \begin{subfigure}[b]{0.48\linewidth}
-            \centering
-            \includegraphics[width=\linewidth]{figuras/Ajuste1_b_v2.pdf}
-            \caption{}
-            \label{fig:ajustes_b1}
-        \end{subfigure}
-
-    \end{minipage}
-    
-    \caption{Ajustes obtenidos de los parámetros a y b, con $d_a$ y $d_b$ obtenidos de forma manual.}
-            \label{fig:ajustes_ayb1}
+    \includegraphics[width=0.82\linewidth]{figuras/Ajuste1_a_v2.pdf}
+    \caption{Ajuste obtenido del parámetro $a$, con $d_a$ obtenido de forma manual.}
+    \label{fig:ajustes_a1}
 \end{figure}
 
 \begin{figure}[htb]
     \centering
-    % Contenedor opcional (minipage) para forzar exactamente el 0.82 del ancho total
-    \begin{minipage}{0.82\linewidth}
-        \centering
-        % --- Subfigura A ---
-        \begin{subfigure}[b]{0.48\linewidth}
-            \centering
-            \includegraphics[width=\linewidth]{figuras/Ajuste2_a_v2.pdf}
-            \caption{}
-            \label{fig:ajustes_a2}
-        \end{subfigure}
-        \hfill % Empuja la segunda imagen hacia la derecha
-        % --- Subfigura B ---
-        \begin{subfigure}[b]{0.48\linewidth}
-            \centering
-            \includegraphics[width=\linewidth]{figuras/Ajuste2_b_v2.pdf}
-            \caption{}
-            \label{fig:ajustes_b2}
-        \end{subfigure}
+    \includegraphics[width=0.82\linewidth]{figuras/Ajuste1_b_v2.pdf}
+    \caption{Ajuste obtenido del parámetro $b$, con $d_b$ obtenido de forma manual.}
+    \label{fig:ajustes_b1}
+\end{figure}
 
-    \end{minipage}
-    
-    \caption{Ajustes obtenidos de los parámetros a y b, con $d_a$ y $d_b$ obtenidos de forma computacional.}
-    \label{fig:ajustes_ayb2}
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=0.82\linewidth]{figuras/Ajuste2_a_v2.pdf}
+    \caption{Ajuste obtenido del parámetro $a$, con $d_a$ obtenido de forma computacional.}
+    \label{fig:ajustes_a2}
+\end{figure}
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=0.82\linewidth]{figuras/Ajuste2_b_v2.pdf}
+    \caption{Ajuste obtenido del parámetro $b$, con $d_b$ obtenido de forma computacional.}
+    \label{fig:ajustes_b2}
 \end{figure}
  
 
