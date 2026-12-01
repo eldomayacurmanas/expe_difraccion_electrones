@@ -39,55 +39,76 @@ homogénea. Al variar la energía hay puntos evanescentes cuya intensidad se anu
 incipientes cuya intensidad deja de ser nula. Esto puede deberse a una interferencia destructiva entre el patrón de difracción
 formado en la primera capa de la superficie y otro formado en la segunda. 
 
-\textcolor{blue}{Por qué el metodo de ajuste no va en métodos?}
+Se realizaron dos tandas de mediciones de difracción. Una primera tanda contó de 7 fotografías en un rango de 
+energías de \qty{90}{eV} a \qty{150}{qty} en saltos de \qty{10}{eV}. Luego, se realizo una segunda tanda más exahustiva
+en la que se tomaron 31 fotografías en un rango de energías de \qty{50}{eV} a \qty{200}{eV}, de a saltos de \qty{5}{eV}. 
 
-Para el ajuste de los parámetros de la red recíproca en la imagen se realizaron dos métodos, uno \textcolor{red}{manual} y otro
-\textcolor{red}{computacional}. En primer lugar 
-se encontraron \textcolor{red}{manualmente} las coordenadas (en pixeles) de los puntos iluminados que aparecen para cada imagen, 
-y se realizó con esto un valor medio de $d_a$ y $d_b$. Donde para el valor de $d_a$ en los intervalos donde hay puntos de la grilla
-que no aparecen se tomó la distancia mayor y se dividió por la cantidad de segmentos que tendrían que haber según la forma de 
-la grilla. 
+Para el ajuste de los parámetros de la red recíproca en la imagen se realizaron dos métodos, uno manual y otro
+computacional. En la primrea tanda, se encontraron manualmente las coordenadas (en pixeles) de los puntos iluminados 
+que aparecen para cada imagen, y se realizó con esto un valor medio de $d_a$ y $d_b$. Donde para el valor de los
+$d$ en los intervalos donde hay puntos de la grilla que no aparecen se tomó la distancia mayor y se dividió por 
+la cantidad de segmentos que tendrían que haber según la forma de la grilla. 
 
 Luego, con las segunda tanda de mediciones realizadas, se realizó un script de python para estandarizar la obtención de los parámetros 
-$d_a$ y $d_b$, descrita en el \ref{apendiceA}.
+$d_a$ y $d_b$. El método se basa en encontrar máximos de correlación al desplazar una copia de la imagen por sobre la original, 
+aprovechando el patrón de red rectangular para solucionar el problema de la difracción dinámica. El método se detalla en el apéndice
+ \ref{apendiceA}.
 
-Por lo tanto con estos métodos se obtuvo la dependencia de los parámetros 
-de red $d_a$ y $d_b$
-en función de la energía. linealizando la Eq.~\ref{eq:difraccion2} queda
+Así, se encontraron los parámetros de la red recíproca $d_a$ y $d_b$ para ambas tandas con los métodos nombrados, y se utiliza 
+una linealización de la Eq.~\ref{eq:difraccion2}, para ajustar linealmente en función de $1/\sqrt{\varepsilon}$.
 \begin{equation}
     d_a = \frac{h R}{a\sqrt{2m}}\frac{1}{\sqrt{\varepsilon}},
 \end{equation}
-y el ajuste lineal 
-para cada parámetro de red resulta como se ve en las Fig.~\ref{fig:ajustes_a1} y \ref{fig:ajustes_b1}
-para el primer método de obtención de los parámetros, y en las Fig.~\ref{fig:ajustes_a2} y \ref{fig:ajustes_b2} para el segundo.
+y el ajuste lineal para cada parámetro de red resulta como se ve en las Fig.~\ref{fig:ajustes_a1} y \ref{fig:ajustes_b1}
+para la primera tanda de mediciones, y en las Fig.~\ref{fig:ajustes_a2} y \ref{fig:ajustes_b2} para la segunda.
 
 \begin{figure}[htb]
     \centering
     \includegraphics[width=0.82\linewidth]{figuras/Ajuste1_a_v2.pdf}
-    \caption{Ajuste obtenido del parámetro $a$, con $d_a$ obtenido de forma manual.}
+    \caption{Ajuste obtenido del parámetro $a$, con $d_a$ obtenido de forma manual. Se encontró $a = \qty{4.03(5)}{\angstrom}$}
     \label{fig:ajustes_a1}
 \end{figure}
 
 \begin{figure}[htb]
     \centering
     \includegraphics[width=0.82\linewidth]{figuras/Ajuste1_b_v2.pdf}
-    \caption{Ajuste obtenido del parámetro $b$, con $d_b$ obtenido de forma manual.}
+    \caption{Ajuste obtenido del parámetro $b$, con $d_b$ obtenido de forma manual. Se encontró $b = \qty{5.5(1)}{\angstrom}$}
     \label{fig:ajustes_b1}
 \end{figure}
 
 \begin{figure}[htb]
     \centering
     \includegraphics[width=0.82\linewidth]{figuras/Ajuste2_a_v2.pdf}
-    \caption{Ajuste obtenido del parámetro $a$, con $d_a$ obtenido de forma computacional.}
+    \caption{Ajuste obtenido del parámetro $a$, con $d_a$ obtenido de forma computacional. Se encontró $a = \qty{3.99(2)}{\angstrom}$}
     \label{fig:ajustes_a2}
 \end{figure}
 
 \begin{figure}[htb]
     \centering
     \includegraphics[width=0.82\linewidth]{figuras/Ajuste2_b_v2.pdf}
-    \caption{Ajuste obtenido del parámetro $b$, con $d_b$ obtenido de forma computacional.}
+    \caption{Ajuste obtenido del parámetro $b$, con $d_b$ obtenido de forma computacional. Se encontró $b = \qty{5.53(2)}{\angstrom}$}
     \label{fig:ajustes_b2}
 \end{figure}
+
+De los ajustes se obtienen los parámetros indicados en la Tabla~\ref{tab:parametros_red}. Se observa que los valores encontrados 
+son consistentes entre ambas tandas de mediciones, y en el caso del parámetro $a$ coincide con el valor tabulado \cite{ParametrosGaAs}, 
+mientras que el parámetro $b$ difiere entre un 2\% y 3\% entre las dos mediciones. Esto puede deberse a incertidumbres sistemáticas 
+de alineación del arreglo, que también se ve reflejada en los valores individuales de $a$ y $b$ para cada valor de la energía, como se 
+discute en el apéndice \ref{apendiceB}.
+
+\begin{table}[htb]
+    \centering
+    \small
+    \begin{tabular}{l c c}
+        \hline
+         & $a$ (\unit{\angstrom}) & $b$ (\unit{\angstrom}) \\ \hline
+        Tanda 1 & \num{4.03(5)} & \num{5.5(1)} \\
+        Tanda 2 & \num{3.99(2)} & \num{5.53(2)} \\
+        Tabulado & \num{3.997} & \num{5.653} \\ \hline
+    \end{tabular}
+    \caption{Parámetros de red $a$ y $b$ obtenidos en las tandas 1 y 2 junto a los valores tabulados para la superficie GaAs (110).}
+    \label{tab:parametros_red}
+\end{table}
  
 
 \subsection{Espectroscopía de Perdida y Auger}
